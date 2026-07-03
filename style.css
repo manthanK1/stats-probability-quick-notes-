@@ -104,7 +104,7 @@ ul { list-style: none; }
   --shadow-card:  0 4px 24px rgba(0, 0, 0, 0.4);
   --shadow-hover: 0 8px 32px rgba(74, 144, 184, 0.25);
   --transition:   200ms ease;
-  --max-width:    1180px;
+  --max-width:    1440px;
 }
 
 /* =========================================================================
@@ -115,7 +115,7 @@ ul { list-style: none; }
 .constrain {
   max-width: var(--max-width);
   margin-inline: auto;
-  padding-inline: var(--space-6);
+  padding-inline: var(--space-4);
 }
 
 /* =========================================================================
@@ -156,8 +156,8 @@ ul { list-style: none; }
 .header-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
+  justify-content: flex-start;
+  gap: var(--space-2);
   padding-block: var(--space-3);
 }
 
@@ -167,7 +167,7 @@ ul { list-style: none; }
   align-items: center;
   gap: var(--space-2);
   font-family: var(--font-display);
-  font-size: var(--text-md);
+  font-size: 0.95rem;
   color: var(--color-text);
   white-space: nowrap;
   user-select: none;
@@ -177,11 +177,11 @@ ul { list-style: none; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
+  width: 1.8rem;
+  height: 1.8rem;
   background: var(--color-accent);
   color: var(--color-bg);
-  font-size: var(--text-lg);
+  font-size: 1.05rem;
   font-weight: 700;
   border-radius: var(--radius);
 }
@@ -194,15 +194,26 @@ ul { list-style: none; }
 /* Nav */
 .site-nav {
   display: flex;
-  gap: var(--space-6);
-  flex-wrap: wrap;
+  gap: 0.4rem;
+  flex-wrap: nowrap;
+  min-width: 0;
+  margin-left: auto;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.site-nav::-webkit-scrollbar {
+  display: none;
 }
 
 .site-nav a {
-  font-size: var(--text-sm);
+  flex: 0 0 auto;
+  font-size: 0.72rem;
   font-weight: 500;
   color: var(--color-text-muted);
-  letter-spacing: 0.03em;
+  letter-spacing: 0;
   transition: color var(--transition);
 }
 
@@ -387,6 +398,76 @@ ul { list-style: none; }
   font-size: var(--text-sm);
   color: var(--color-text-muted);
   max-width: 60ch;
+}
+
+/* =========================================================================
+   TOP SEARCH BAR
+   ========================================================================= */
+
+.search-wrapper {
+  padding-block: var(--space-4) var(--space-2);
+}
+
+.search-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.search-label {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text-muted);
+  flex: 0 0 auto;
+}
+
+.search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.search-count {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.search-clear {
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.search-clear:hover,
+.search-clear:focus-visible {
+  color: var(--color-text);
+  border-color: var(--color-accent);
+  background: rgba(74, 144, 184, 0.12);
 }
 
 /* Card grid: auto-fill columns, min 260px */
@@ -704,9 +785,22 @@ ul { list-style: none; }
 
 .hero-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: var(--space-3);
   align-items: center;
+  justify-content: flex-start;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hero-actions::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-actions .hero-cta {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 /* Ghost / outline variant */

@@ -716,8 +716,13 @@ function renderSearchBar() {
     </div>
   `;
 
-  // Insert before the first section
-  container.parentNode.insertBefore(wrapper, container);
+  // Keep the search bar at the top of the page, directly below the header.
+  const header = document.querySelector('.site-header');
+  if (header && header.parentNode) {
+    header.insertAdjacentElement('afterend', wrapper);
+  } else {
+    container.parentNode.insertBefore(wrapper, container);
+  }
 
   // Wire events
   const input = document.getElementById('notes-search');

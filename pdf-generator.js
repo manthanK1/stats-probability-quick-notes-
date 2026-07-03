@@ -337,10 +337,16 @@ async function generatePDF(sections, statusEl) {
             const imgX    = MARGIN + 6 + (maxImgW - imgW) / 2;
             const imgY    = MARGIN + 24;
 
-            doc.addImage(imgData, 'JPEG', imgX, imgY, imgW, imgH);
+            // fileType is parsed by jsPDF from the data URL header — don't hardcode JPEG,
+            // some assets may be PNG despite the .jpeg extension convention in this repo.
+            const fmt = imgProps.fileType || 'JPEG';
+            doc.addImage(imgData, fmt, imgX, imgY, imgW, imgH);
           }
         } catch (err) {
-          // Image failed to load — show placeholder
+          // Previously this failed silently with no console output — now logged
+          // so failures are diagnosable instead of just showing a placeholder.
+          console.error(`Image failed: images/${card.file}`, err);
+
           const boxY = MARGIN + 24;
           doc.setFillColor(...COL_SURFACE);
           doc.rect(MARGIN + 6, boxY, CONTENT_W - 6, 80, 'F');
@@ -398,25 +404,25 @@ function loadScript(src) {
 
 /**
  * Fetch an image by relative path and return a base64 data URL.
+ *
+ * FIX: previously used Image() + canvas with crossOrigin='anonymous', which
+ * forces a CORS-mode request even for same-origin assets. GitHub Pages does
+ * not send Access-Control-Allow-Origin headers on static files, so the
+ * request either failed to load or loaded with a tainted canvas — either
+ * way canvas.toDataURL() threw, and every image silently fell back to the
+ * placeholder box. fetch()+blob()+FileReader avoids canvas entirely, so no
+ * crossOrigin flag or CORS headers are needed for a same-origin request.
  */
 function loadImageAsBase64(src) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      canvas.width  = img.naturalWidth;
-      canvas.height = img.naturalHeight;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0);
-      try {
-        resolve(canvas.toDataURL('image/jpeg', 0.92));
-      } catch {
-        reject(new Error('Canvas tainted'));
-      }
-    };
-    img.onerror = () => reject(new Error(`Failed to load ${src}`));
-    // Cache-bust to avoid CORS issues on some servers
-    img.src = src + '?v=' + Date.now();
-  });
+  return fetch(src)
+    .then(res => {
+      if (!res.ok) throw new Error(`HTTP ${res.status} loading ${src}`);
+      return res.blob();
+    })
+    .then(blob => new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload  = () => resolve(reader.result); // already a base64 data URL
+      reader.onerror = () => reject(new Error(`FileReader failed for ${src}`));
+      reader.readAsDataURL(blob);
+    }));
 }

@@ -21,9 +21,9 @@
 
 const SECTIONS = [
   {
-    id: 'fundamentals',
+    id: 'foundations',
     label: 'Chapter 01',
-    title: 'Fundamentals',
+    title: 'Statistical Foundations & Data Nature',
     description: 'Core vocabulary and data classification — the scaffolding every statistical method builds on.',
     cards: [
       {
@@ -46,45 +46,121 @@ const SECTIONS = [
         file: '08_understanding_measuringscale.jpeg',
         alt: 'Visual comparison of the four measurement scales',
         keywords: ['measurement', 'scales', 'nominal', 'ordinal', 'interval', 'ratio']
+      }
+    ]
+  },
+  {
+    id: 'descriptive',
+    label: 'Chapter 02',
+    title: 'Descriptive Statistics',
+    description: 'Summarising data with central tendency, dispersion, and visualization.',
+    cards: [
+      {
+        index: '43',
+        title: 'Measures of Central Tendency',
+        file: '43_measure_of_centeral_tendency.jpeg',
+        alt: 'Overview of mean, median, and mode as measures of central tendency',
+        keywords: ['central tendency', 'mean', 'median', 'mode', 'summary statistic'],
+        group: 'Central Tendency',
+        isNew: true
+      },
+      {
+        index: '47',
+        title: 'Arithmetic Mean',
+        file: '47_ArithmeticMean.jpeg',
+        alt: 'Definition, formula, and properties of the arithmetic mean',
+        keywords: ['arithmetic mean', 'average', 'central tendency'],
+        group: 'Central Tendency',
+        isNew: true
+      },
+      {
+        index: '46',
+        title: 'Geometric Mean',
+        file: '46_GeometricMean.jpeg',
+        alt: 'Definition, formula, and use cases for the geometric mean',
+        keywords: ['geometric mean', 'central tendency', 'growth rate'],
+        group: 'Central Tendency',
+        isNew: true
+      },
+      {
+        index: '45',
+        title: 'Harmonic Mean',
+        file: '45_HarmonicMean.jpeg',
+        alt: 'Definition, formula, and use cases for the harmonic mean',
+        keywords: ['harmonic mean', 'central tendency', 'rates'],
+        group: 'Central Tendency',
+        isNew: true
+      },
+      {
+        index: '44',
+        title: 'Relationship Between AM, GM & HM',
+        file: '44_relationship_bw_AM_GM_HM.jpeg',
+        alt: 'Inequality and relationship between arithmetic, geometric, and harmonic means',
+        keywords: ['arithmetic mean', 'geometric mean', 'harmonic mean', 'am gm hm inequality'],
+        group: 'Central Tendency',
+        isNew: true
+      },
+      {
+        index: '40',
+        title: 'Mode',
+        file: '40_mode.jpeg',
+        alt: 'Definition and identification of the mode in a data set',
+        keywords: ['mode', 'central tendency', 'most frequent value'],
+        group: 'Central Tendency',
+        isNew: true
+      },
+      {
+        index: '39',
+        title: 'Relationship Between Mean, Median & Mode',
+        file: '39_relationship_mean_median_mode.jpeg',
+        alt: 'Empirical relationship between mean, median, and mode, including Karl Pearson\'s formula',
+        keywords: ['mean', 'median', 'mode', 'skewness', 'relationship'],
+        group: 'Central Tendency',
+        isNew: true
+      },
+      {
+        index: '42',
+        title: 'Measures of Dispersion',
+        file: '42_measure_of_dispresion.jpeg',
+        alt: 'Overview of range, variance, standard deviation, and other dispersion measures',
+        keywords: ['dispersion', 'variance', 'standard deviation', 'range', 'spread'],
+        group: 'Dispersion',
+        isNew: true
+      },
+      {
+        index: '41',
+        title: 'Types of Graphs',
+        file: '41_types_of_graphs.jpeg',
+        alt: 'Overview of common statistical graph types and when to use each',
+        keywords: ['graphs', 'charts', 'histogram', 'bar chart', 'visualization'],
+        group: 'Visualization',
+        isNew: true
       },
       {
         index: '16',
         title: 'Box Plot',
         file: '16_boxplot.jpeg',
         alt: 'Anatomy of a box-and-whisker plot with IQR labelled',
-        keywords: ['box plot', 'whisker', 'iqr', 'quartile', 'median', 'outlier']
+        keywords: ['box plot', 'whisker', 'iqr', 'quartile', 'median', 'outlier'],
+        group: 'Visualization'
       },
       {
-        index: '24',
-        title: 'Top 10 Statistics Topics',
-        file: '24_TOP_10_STATS_TOPIC.jpeg',
-        alt: 'Visual summary of the top 10 most important statistics topics for exam revision',
-        keywords: ['top 10', 'statistics', 'topics', 'overview', 'revision', 'summary', 'key concepts'],
+        index: '25',
+        title: 'Scatter Plot',
+        file: '25_scatter_plot.jpeg',
+        alt: 'Scatter plot construction and interpretation for bivariate data',
+        keywords: ['scatter plot', 'correlation', 'bivariate', 'visualization'],
+        group: 'Visualization',
         isNew: true
       }
     ]
   },
-
   {
     id: 'probability',
-    label: 'Chapter 02',
-    title: 'Probability',
-    description: "From the Central Limit Theorem — the engine of inference — through Bayes' Theorem and Conditional Probability.",
+    label: 'Chapter 03',
+    title: 'Probability Foundations',
+    description: 'Conditional probability, Bayesian reasoning, and the Central Limit Theorem — the bridge from data to inference.',
     cards: [
-      {
-        index: '09',
-        title: 'Central Limit Theorem (CLT)',
-        file: '09_CLT.jpeg',
-        alt: 'Diagram illustrating how sample means converge to a normal distribution',
-        keywords: ['central limit theorem', 'clt', 'normal distribution', 'sampling', 'mean']
-      },
-      {
-        index: '15',
-        title: "Bayes' Theorem",
-        file: '15_Bayes_theorem.jpeg',
-        alt: "Formula and visual walkthrough of Bayes' Theorem",
-        keywords: ["bayes", "bayesian", "posterior", "prior", "likelihood", "conditional"]
-      },
       {
         index: '22',
         title: 'Conditional Probability',
@@ -92,22 +168,132 @@ const SECTIONS = [
         alt: 'Conditional probability formula, notation, and Venn diagram illustration',
         keywords: ['conditional', 'probability', 'p(a|b)', 'joint', 'event', 'dependent'],
         isNew: true
+      },
+      {
+        index: '15',
+        title: 'Bayes\' Theorem',
+        file: '15_Bayes_theorem.jpeg',
+        alt: 'Formula and visual walkthrough of Bayes\' Theorem',
+        keywords: ['bayes', 'bayesian', 'posterior', 'prior', 'likelihood', 'conditional']
+      },
+      {
+        index: '09',
+        title: 'Central Limit Theorem (CLT)',
+        file: '09_CLT.jpeg',
+        alt: 'Diagram illustrating how sample means converge to a normal distribution',
+        keywords: ['central limit theorem', 'clt', 'normal distribution', 'sampling', 'mean']
       }
     ]
   },
-
+  {
+    id: 'estimation',
+    label: 'Chapter 04',
+    title: 'Estimation',
+    description: 'Using sample data to estimate population parameters within a margin of error.',
+    cards: [
+      {
+        index: '48',
+        title: 'Confidence Interval',
+        file: '48_Confidence_interval.jpeg',
+        alt: 'Definition, formula, and interpretation of a confidence interval',
+        keywords: ['confidence interval', 'estimation', 'margin of error', 'interval estimate'],
+        isNew: true
+      }
+    ]
+  },
   {
     id: 'hypothesis',
-    label: 'Chapter 03',
-    title: 'Hypothesis Testing',
-    description: 'Six-step workflow, one-tailed vs two-tailed logic, error types, and the main parametric tests.',
+    label: 'Chapter 05',
+    title: 'Hypothesis Testing Framework',
+    description: 'Six-step workflow, hypothesis formulation, decision thresholds, and interpreting results.',
     cards: [
       {
         index: '07',
         title: 'Hypothesis Testing — 6-Step Workflow',
         file: '07_hypothesis_testing_workflow_6steps.jpeg',
         alt: 'Flowchart of the standard six-step hypothesis testing procedure',
-        keywords: ['hypothesis', 'workflow', 'steps', 'null', 'alternative', 'reject']
+        keywords: ['hypothesis', 'workflow', 'steps', 'null', 'alternative', 'reject'],
+        group: 'Workflow'
+      },
+      {
+        index: '35',
+        title: 'Hypothesis Testing Basics',
+        file: '35_hypothesis_testing_basics.jpeg',
+        alt: 'Foundational overview of hypothesis testing concepts and terminology',
+        keywords: ['hypothesis testing', 'basics', 'null hypothesis', 'alternative hypothesis'],
+        group: 'Workflow',
+        isNew: true
+      },
+      {
+        index: '32',
+        title: 'Types of Hypotheses',
+        file: '32_types_of_hypotheses.jpeg',
+        alt: 'Overview of null, alternative, directional, and non-directional hypotheses',
+        keywords: ['hypotheses', 'null hypothesis', 'alternative hypothesis', 'directional'],
+        group: 'Defining Hypotheses',
+        isNew: true
+      },
+      {
+        index: '33',
+        title: 'Simple vs Composite Hypothesis',
+        file: '33_simple_vs_composite_hypothesis.jpeg',
+        alt: 'Comparison of simple and composite hypotheses with examples',
+        keywords: ['simple hypothesis', 'composite hypothesis', 'hypothesis types'],
+        group: 'Defining Hypotheses',
+        isNew: true
+      },
+      {
+        index: '26',
+        title: 'Formulating the Right Hypothesis',
+        file: '26_right_hypothesis.jpeg',
+        alt: 'Guide to correctly formulating a testable hypothesis',
+        keywords: ['hypothesis formulation', 'null hypothesis', 'alternative hypothesis'],
+        group: 'Defining Hypotheses',
+        isNew: true
+      },
+      {
+        index: '28',
+        title: 'Significance of Alpha',
+        file: '28_signfcance_of_alhpa.jpeg',
+        alt: 'Explanation of the significance level (alpha) and its role in hypothesis testing',
+        keywords: ['alpha', 'significance level', 'type i error', 'threshold'],
+        group: 'Decision Thresholds',
+        isNew: true
+      },
+      {
+        index: '06',
+        title: 'One-Tailed vs Two-Tailed Tests',
+        file: '06_one-tailed_vs_two_tailed_tests.jpeg',
+        alt: 'Side-by-side comparison of one-tailed and two-tailed rejection regions',
+        keywords: ['one-tailed', 'two-tailed', 'rejection region', 'critical value'],
+        group: 'Decision Thresholds'
+      },
+      {
+        index: '29',
+        title: 'Two-Tailed vs One-Tailed Tests',
+        file: '29_twotailed_vs_one_tailed.jpeg',
+        alt: 'Comparison of two-tailed and one-tailed test rejection regions',
+        keywords: ['two-tailed', 'one-tailed', 'rejection region', 'critical value'],
+        group: 'Decision Thresholds',
+        isNew: true
+      },
+      {
+        index: '30',
+        title: 'Critical Value',
+        file: '30_critical_value.jpeg',
+        alt: 'Definition and calculation of the critical value in hypothesis testing',
+        keywords: ['critical value', 'rejection region', 'test statistic', 'threshold'],
+        group: 'Decision Thresholds',
+        isNew: true
+      },
+      {
+        index: '31',
+        title: 'Test Statistic',
+        file: '31_test_statistics.jpeg',
+        alt: 'Definition and role of the test statistic in hypothesis testing',
+        keywords: ['test statistic', 'hypothesis testing', 'z score', 't score'],
+        group: 'Interpreting Results',
+        isNew: true
       },
       {
         index: '19',
@@ -115,6 +301,7 @@ const SECTIONS = [
         file: '19_the_p_value.jpeg',
         alt: 'Explanation of p-value: definition, interpretation, and relationship to significance level',
         keywords: ['p-value', 'significance', 'alpha', 'reject', 'null hypothesis'],
+        group: 'Interpreting Results',
         isNew: true
       },
       {
@@ -123,86 +310,123 @@ const SECTIONS = [
         file: '20_Type1andType2_error.jpeg',
         alt: 'Table and diagram distinguishing Type I (false positive) and Type II (false negative) errors',
         keywords: ['type 1', 'type 2', 'error', 'false positive', 'false negative', 'alpha', 'beta', 'power'],
+        group: 'Interpreting Results',
         isNew: true
       },
       {
-        index: '06',
-        title: 'One-Tailed vs Two-Tailed Tests',
-        file: '06_one-tailed_vs_two_tailed_tests.jpeg',
-        alt: 'Side-by-side comparison of one-tailed and two-tailed rejection regions',
-        keywords: ['one-tailed', 'two-tailed', 'rejection region', 'critical value']
-      },
+        index: '34',
+        title: 'Type I vs Type II Error',
+        file: '34_type_1error_vs_type2_error.jpeg',
+        alt: 'Side-by-side comparison of Type I and Type II errors with examples',
+        keywords: ['type 1 error', 'type 2 error', 'false positive', 'false negative', 'power'],
+        group: 'Interpreting Results',
+        isNew: true
+      }
+    ]
+  },
+  {
+    id: 'test-selection',
+    label: 'Chapter 06',
+    title: 'Test Selection Bridge',
+    description: 'Choosing between parametric and non-parametric tests based on your data\'s assumptions.',
+    cards: [
       {
-        index: '02',
-        title: 'One-Sample t-Test',
-        file: '02_one_sample_t-Test.jpeg',
-        alt: 'Formula, assumptions, and decision rule for the one-sample t-test',
-        keywords: ['t-test', 'one sample', 'mean', 'parametric']
-      },
+        index: '27',
+        title: 'Parametric vs Non-Parametric Tests',
+        file: '27_paramatric_vs_non_parametric.jpeg',
+        alt: 'Comparison of parametric and non-parametric test assumptions and use cases',
+        keywords: ['parametric', 'non-parametric', 'test selection', 'assumptions'],
+        isNew: true
+      }
+    ]
+  },
+  {
+    id: 'parametric',
+    label: 'Chapter 07',
+    title: 'Parametric Tests',
+    description: 'Z-tests, t-tests, and ANOVA — the main tests for normally distributed data.',
+    cards: [
       {
-        index: '03',
-        title: 'Independent Samples t-Test',
-        file: '03_independent_samples_t-Test.jpeg',
-        alt: 'Formula and conditions for the two-sample independent t-test',
-        keywords: ['t-test', 'independent', 'two sample', 'groups']
-      },
-      {
-        index: '04',
-        title: 'Paired Samples t-Test',
-        file: '04_paired_test.jpeg',
-        alt: 'Paired t-test formula and worked-example structure',
-        keywords: ['t-test', 'paired', 'before after', 'difference']
+        index: '12',
+        title: 'One-Sample Z-Test (Formula Card)',
+        file: '12_oneSample_ztest.jpeg',
+        alt: 'One-sample Z-test formula reference card',
+        keywords: ['z-test', 'formula', 'one sample', 'z score'],
+        group: 'Z-Tests'
       },
       {
         index: '05',
         title: 'One-Sample Z-Test (Two-Tailed Example)',
         file: '05_one_sample_Z_test_two_tailed_eg.jpeg',
         alt: 'Worked example of a two-tailed one-sample Z-test',
-        keywords: ['z-test', 'one sample', 'two-tailed', 'worked example']
-      },
-      {
-        index: '12',
-        title: 'One-Sample Z-Test (Formula Card)',
-        file: '12_oneSample_ztest.jpeg',
-        alt: 'One-sample Z-test formula reference card',
-        keywords: ['z-test', 'formula', 'one sample', 'z score']
+        keywords: ['z-test', 'one sample', 'two-tailed', 'worked example'],
+        group: 'Z-Tests'
       },
       {
         index: '13',
         title: 'One-Sample Test — Practice Question',
         file: '13_onesample_test_question.jpeg',
         alt: 'Practice question for a one-sample hypothesis test',
-        keywords: ['practice', 'question', 'one sample', 'hypothesis']
+        keywords: ['practice', 'question', 'one sample', 'hypothesis'],
+        group: 'Z-Tests'
+      },
+      {
+        index: '37',
+        title: 'One-Sample Z-Test — Worked Example',
+        file: '37_one_sample_ztest_eg.jpeg',
+        alt: 'Worked numerical example of a one-sample Z-test',
+        keywords: ['z-test', 'one sample', 'worked example'],
+        group: 'Z-Tests',
+        isNew: true
       },
       {
         index: '14',
         title: 'One-Sample Test — Right-Tailed Example',
         file: '14_one_sample_question_right_tailed.jpeg',
         alt: 'Right-tailed one-sample test worked example',
-        keywords: ['right-tailed', 'one sample', 'worked example', 'critical region']
-      }
-    ]
-  },
-
-  {
-    id: 'anova',
-    label: 'Chapter 04',
-    title: 'ANOVA',
-    description: 'Analysis of Variance — comparing means across three or more groups.',
-    cards: [
-      {
-        index: '11',
-        title: 'One-Way ANOVA',
-        file: '11_one_way_anova.jpeg',
-        alt: 'One-way ANOVA assumptions, F-ratio, and decision table',
-        keywords: ['anova', 'one way', 'f-ratio', 'variance', 'groups']
+        keywords: ['right-tailed', 'one sample', 'worked example', 'critical region'],
+        group: 'Z-Tests'
       },
       {
-        index: '18',
-        title: 'One-Way ANOVA — Worked Example',
-        file: '18_one_way_anova_eg.jpeg',
-        alt: 'One-way ANOVA solved numerical example with F-statistic calculation',
-        keywords: ['anova', 'worked example', 'f-statistic', 'between groups', 'within groups'],
+        index: '38',
+        title: 'One-Sample Test — Worked Example 2',
+        file: '38_one_way_solved_eg2.jpeg',
+        alt: 'Second worked example solving a one-sample hypothesis test',
+        keywords: ['one sample', 'worked example', 'hypothesis test'],
+        group: 'Z-Tests',
+        isNew: true
+      },
+      {
+        index: '02',
+        title: 'One-Sample t-Test',
+        file: '02_one_sample_t-Test.jpeg',
+        alt: 'Formula, assumptions, and decision rule for the one-sample t-test',
+        keywords: ['t-test', 'one sample', 'mean', 'parametric'],
+        group: 't-Tests'
+      },
+      {
+        index: '03',
+        title: 'Independent Samples t-Test',
+        file: '03_independent_samples_t-Test.jpeg',
+        alt: 'Formula and conditions for the two-sample independent t-test',
+        keywords: ['t-test', 'independent', 'two sample', 'groups'],
+        group: 't-Tests'
+      },
+      {
+        index: '04',
+        title: 'Paired Samples t-Test',
+        file: '04_paired_test.jpeg',
+        alt: 'Paired t-test formula and worked-example structure',
+        keywords: ['t-test', 'paired', 'before after', 'difference'],
+        group: 't-Tests'
+      },
+      {
+        index: '49',
+        title: 'Two-Sample t-Test — Worked Example',
+        file: '49_TwoSample_ttest_solved_eg.jpeg',
+        alt: 'Worked numerical example of an independent two-sample t-test',
+        keywords: ['t-test', 'two sample', 'independent', 'worked example'],
+        group: 't-Tests',
         isNew: true
       },
       {
@@ -211,6 +435,41 @@ const SECTIONS = [
         file: '21_Analysis_of_variance_anova.jpeg',
         alt: 'Comprehensive overview of Analysis of Variance concepts and formulas',
         keywords: ['anova', 'analysis of variance', 'f-test', 'sum of squares', 'degrees of freedom'],
+        group: 'ANOVA',
+        isNew: true
+      },
+      {
+        index: '23',
+        title: 'ANOVA Explained',
+        file: '23_ANOVA_explained.jpeg',
+        alt: 'Comprehensive visual explanation of ANOVA concepts, assumptions, and interpretation',
+        keywords: ['anova', 'explained', 'assumptions', 'f-ratio', 'between groups', 'within groups', 'variance'],
+        group: 'ANOVA',
+        isNew: true
+      },
+      {
+        index: '11',
+        title: 'One-Way ANOVA',
+        file: '11_one_way_anova.jpeg',
+        alt: 'One-way ANOVA assumptions, F-ratio, and decision table',
+        keywords: ['anova', 'one way', 'f-ratio', 'variance', 'groups'],
+        group: 'ANOVA'
+      },
+      {
+        index: '10',
+        title: 'Repeated Measures ANOVA',
+        file: '10_repeated_measure_anova.jpeg',
+        alt: 'Repeated measures ANOVA design and within-subjects F-ratio',
+        keywords: ['repeated measures', 'anova', 'within subjects', 'longitudinal'],
+        group: 'ANOVA'
+      },
+      {
+        index: '18',
+        title: 'One-Way ANOVA — Worked Example',
+        file: '18_one_way_anova_eg.jpeg',
+        alt: 'One-way ANOVA solved numerical example with F-statistic calculation',
+        keywords: ['anova', 'worked example', 'f-statistic', 'between groups', 'within groups'],
+        group: 'ANOVA',
         isNew: true
       },
       {
@@ -219,30 +478,24 @@ const SECTIONS = [
         file: '21_F_test_Anova_worked_eg.jpeg',
         alt: 'Step-by-step F-test ANOVA worked numerical example',
         keywords: ['f-test', 'anova', 'worked example', 'calculation', 'f-statistic'],
+        group: 'ANOVA',
         isNew: true
       },
       {
-        index: '10',
-        title: 'Repeated Measures ANOVA',
-        file: '10_repeated_measure_anova.jpeg',
-        alt: 'Repeated measures ANOVA design and within-subjects F-ratio',
-        keywords: ['repeated measures', 'anova', 'within subjects', 'longitudinal']
-      },
-      {
-        index: '23',
-        title: 'ANOVA Explained',
-        file: '23_ANOVA_explained.jpeg',
-        alt: 'Comprehensive visual explanation of ANOVA concepts, assumptions, and interpretation',
-        keywords: ['anova', 'explained', 'assumptions', 'f-ratio', 'between groups', 'within groups', 'variance'],
+        index: '36',
+        title: 'One-Way ANOVA — Worked Example 2',
+        file: '36_one_way_anova_eg.jpeg',
+        alt: 'Second worked example solving a one-way ANOVA problem',
+        keywords: ['anova', 'one way', 'worked example', 'f-statistic'],
+        group: 'ANOVA',
         isNew: true
       }
     ]
   },
-
   {
     id: 'nonparametric',
-    label: 'Chapter 05',
-    title: 'Non-Parametric Tests',
+    label: 'Chapter 08',
+    title: 'Non-Parametric / Categorical',
     description: 'Tests for categorical data and goodness of fit — no normality assumption required.',
     cards: [
       {
@@ -254,9 +507,24 @@ const SECTIONS = [
         isNew: true
       }
     ]
-  }
+  },
+  {
+    id: 'summary',
+    label: 'Chapter 09',
+    title: 'Course Summary',
+    description: 'A consolidated view of the most important statistics topics for exam revision.',
+    cards: [
+      {
+        index: '24',
+        title: 'Top 10 Statistics Topics',
+        file: '24_TOP_10_STATS_TOPIC.jpeg',
+        alt: 'Visual summary of the top 10 most important statistics topics for exam revision',
+        keywords: ['top 10', 'statistics', 'topics', 'overview', 'revision', 'summary', 'key concepts'],
+        isNew: true
+      }
+    ]
+  },
 ];
-
 /* =========================================================================
    REPOSITORY LINKS
    ========================================================================= */
